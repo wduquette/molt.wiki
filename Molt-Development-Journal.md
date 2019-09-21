@@ -47,6 +47,13 @@ Things to remember to do soon:
     crates.io.
 *   Moved the development journal here from the repo. It doesn't make sense to have it tied to a 
     particular branch.
+*   Began to remove `Word::String` from parser.rs.
+    *   It's used only as a subpart of a quoted or bare word, and on evaluation is always converted to a 
+        `Value` before being joined to the other parts of the word.  It could just as easily be saved
+        as a `Word::Value` once, which would save a little time on evaluation.
+    *   Changed my mind, though.  As it is it reflects a truth about the parsed code.  If I save it as
+        `Word::Value` I've lost that truth; and I might want to know it at a later time (e.g., if 
+        I implement byte code. 
 
 ### 2019-09-02 (Monday)
 *   parsed-form implementation:
