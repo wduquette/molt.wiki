@@ -37,6 +37,8 @@ Things to remember to do soon:
     *   Defines a skeleton for new Molt-based crates:
         *   Shell/REPL
         *   Installable Molt extension.
+*   Published Molt 0.1.1 to crates.io.
+*   Wrote a quick blog post about it. 
 
 ### 2019-09-02 (Monday)
 *   parsed-form implementation:
