@@ -12,48 +12,31 @@ Things to remember to do soon:
         *   Use the new parser/evaluator to handle interpolated variables and commands.
     *   Remove set_no_eval from EvalPtr (since we won't be using it anymore).
     *   Remove old evaluation-based parser from interp.rs.
-*   Revise Value per Yandros' style comments here:
-    https://users.rust-lang.org/t/lazy-initialization-vs-interior-mutability/30742/7
 *   Flesh out the interp.rs test suite and rustdocs.
-*   Review test_harness to use `Value` where appropriate.
 *   Review the context cache; make sure that "object commands" that use the context cache
     can easily drop the context if they are destroyed by `rename $cmd ""`.
-*   Document "Custom Shell Applications" in chapter 4 of the Molt Book.
-*   Before Tcl 2019:
-    *   Publish Molt crates to crates.io.
-    *   Implement sample applications for use in the talk.
-*   Revise test_harness to use the context cache.
-*   expr::expr_parse_value should probably try as_int and as_float, to convert string values
-    to numbers.
-*   Consider implementing `TryInto<T>` for the standard data reps.
-    *   Can't implement `TryFrom<T>` because I don't own the data reps.  If I define
-        MoltList as a newtype, I could define `TryFrom<Value>` for MoltList.
-*   Implement Debug for Value.  Should output a pair, `Value[string_rep,data_rep]`, or
-    something like that.
-    *   The derived Debug displays everything, but reveals internals.
-        *   And since the string is now in an UnsafeCell, the string isn't visible.
-    *   Non-trivial: both string_reps and data_reps can be quite large.  Need to ponder
-        just what I want.  The above suggests one line, which isn't it.
-*   MoltList should maybe be a newtype with helper methods.
-    *   Or, possibly, Value should have additional helper methods and `From<T>` implementations,
-        e.g., `From<&MoltValue>`, `From<&Vec<String>>`
-*   Question: What would it take to implement core `molt` in `no_std` mode, now that the
-    `alloc` crate exists?
-    *   Is this a reasonable goal?
-    *   Would allow Molt to be used in embedded code.
+*   Should MoltList be a newtype with helper methods?  Or would that just make the code less
+    clear?
 
 ### 2019-09-21 (Saturday)
 *   This past week I published Molt 0.1.0 (including molt, molt-shell, and molt-app) to
     crates.io.
-*   Moved the development journal here from the repo. It doesn't make sense to have it tied to a 
+*   Moved the development journal here from the repo. It doesn't make sense to have it tied to a
     particular branch.
 *   Began to remove `Word::String` from parser.rs.
-    *   It's used only as a subpart of a quoted or bare word, and on evaluation is always converted to a 
-        `Value` before being joined to the other parts of the word.  It could just as easily be saved
-        as a `Word::Value` once, which would save a little time on evaluation.
-    *   Changed my mind, though.  As it is it reflects a truth about the parsed code.  If I save it as
-        `Word::Value` I've lost that truth; and I might want to know it at a later time (e.g., if 
-        I implement byte code. 
+    *   It's used only as a subpart of a quoted or bare word, and on evaluation is always
+        converted to a `Value` before being joined to the other parts of the word.  It could
+        just as easily be saved as a `Word::Value` once, which would save a little time on
+        evaluation.
+    *   Changed my mind, though.  As it is it reflects a truth about the parsed code.  If I
+        save it as `Word::Value` I've lost that truth; and I might want to know it at a
+        later time (e.g., if I implement byte code.
+*   Moved `notes/*.md` to Molt wiki.
+*   Scanned the "todo" notes at the top of the journal, and either did them or made them Issues.
+*   Defined "molt-sample" repo.
+    *   Defines a skeleton for new Molt-based crates:
+        *   Shell/REPL
+        *   Installable Molt extension.
 
 ### 2019-09-02 (Monday)
 *   parsed-form implementation:
