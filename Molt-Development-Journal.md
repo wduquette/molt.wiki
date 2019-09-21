@@ -45,6 +45,8 @@ Things to remember to do soon:
 ### 2019-09-21 (Saturday)
 *   This past week I published Molt 0.1.0 (including molt, molt-shell, and molt-app) to
     crates.io.
+*   Moved the development journal here from the repo. It doesn't make sense to have it tied to a 
+    particular branch.
 
 ### 2019-09-02 (Monday)
 *   parsed-form implementation:
