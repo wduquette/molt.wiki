@@ -22,13 +22,6 @@ Things to remember to do soon:
     can easily drop the context if they are destroyed by `rename $cmd ""`.
 *   Should MoltList be a newtype with helper methods?  Or would that just make the code less
     clear?
-*   Molt test harness implementation:
-    *   The `test` command's bodies are executed in a scope above the global scope, so in order to test
-        `global` I need to use `global` in `-setup`, `-body`, etc.  
-    *   It looks really weird.
-    *   I did this before I had the `-cleanup` clause, `unset`, `rename`.
-    *   Thinking I should change this.
-    *   What does tcltest(n) do?
 
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
@@ -36,6 +29,17 @@ Things to remember to do soon:
         `unset` never complains.
     *   Added test/unset.tcl to the Molt test suite.
 *   Added test/global.tcl to the Molt test suite.
+*   Molt test harness implementation:
+    *   The `test` command's bodies are executed in a scope above the global scope, so in order to test
+        `global` I need to use `global` in `-setup`, `-body`, etc.  
+    *   It looks really weird.
+    *   I did this before I had the `-cleanup` clause, `unset`, `rename`.
+    *   Thinking I should change this.
+    *   What does tcltest(n) do?
+        *   It executes the scripts in the caller's scope, whatever that is.
+        *   It's common to wrap a test script in a namespace eval, so that all data gets cleaned up
+            at the end of a script.
+        *   If I were to do that, "global" would require special handling anyway.
 
 ### 2019-09-21 (Saturday)
 *   This past week I published Molt 0.1.0 (including molt, molt-shell, and molt-app) to
