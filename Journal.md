@@ -13,10 +13,29 @@ Things to remember to do soon:
     *   Remove set_no_eval from EvalPtr (since we won't be using it anymore).
     *   Remove old evaluation-based parser from interp.rs.
 *   Flesh out the interp.rs test suite and rustdocs.
+*   Review how command context works (context commands, command trait objects)
+    and see if I can work out how best to provide the features efficiently and simply.
+    *   Notion of command sets that share a single context, so that the context is automatically
+        cleaned up when the last command in the set is renamed to "".
+    *   And then, the app that defines the command set should be able to remove all of them at once.
 *   Review the context cache; make sure that "object commands" that use the context cache
     can easily drop the context if they are destroyed by `rename $cmd ""`.
 *   Should MoltList be a newtype with helper methods?  Or would that just make the code less
     clear?
+*   Molt test harness implementation:
+    *   The `test` command's bodies are executed in a scope above the global scope, so in order to test
+        `global` I need to use `global` in `-setup`, `-body`, etc.  
+    *   It looks really weird.
+    *   I did this before I had the `-cleanup` clause, `unset`, `rename`.
+    *   Thinking I should change this.
+    *   What does tcltest(n) do?
+
+### 2019-11-5 (Tuesday)
+*   Revised `unset`'s signature to match standard TCL's.
+    *   The `-nocomplain` option is now allowed, but is a no-op; it is still the case that
+        `unset` never complains.
+    *   Added test/unset.tcl to the Molt test suite.
+*   Added test/global.tcl to the Molt test suite.
 
 ### 2019-09-21 (Saturday)
 *   This past week I published Molt 0.1.0 (including molt, molt-shell, and molt-app) to
