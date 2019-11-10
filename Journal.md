@@ -2,6 +2,12 @@
 
 Things to remember to do soon:
 
+*   Implement `{*}` operator.
+    *   Per Kevin Kenny, `{*}` isn't recognized in `expr` syntax so I don't need to revamp
+        `expr` parsing before adding it.
+    *   Then, I can use the standard script parser to parse the contents of `[...]` in `expr`
+        strings, and simply evaluate it from internal form immediately.
+*   Implement array variables
 *   Needed changes to expr.rs:
     *   Use Tokenizer to extract slices, rather than building up small strings a character at a
         time.
