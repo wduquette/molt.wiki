@@ -2,11 +2,10 @@
 
 Things to remember to do soon:
 
-*   Implement `{*}` operator.
-    *   Revise `expr` parser to use new script parser/evaluator so that interpolated commands can use {*}
-        *   And then see what part of the original parser I can remove from the code.
 *   Implement array variables
 *   Needed changes to expr.rs:
+    *   Revise the `interp::parse_braced_word`, etc., functions to use `parser::` for parsing.
+        *   And then move what's left to `expr.rs`, which is the only place it's being used.
     *   Use Tokenizer to extract slices, rather than building up small strings a character at a
         time.
     *   Revise to parse to a syntax tree and evaluate that:
