@@ -3,10 +3,9 @@
 Things to remember to do soon:
 
 *   Implement `{*}` operator.
-    *   Per Kevin Kenny, `{*}` isn't recognized in `expr` syntax so I don't need to revamp
-        `expr` parsing before adding it.
-    *   Then, I can use the standard script parser to parse the contents of `[...]` in `expr`
-        strings, and simply evaluate it from internal form immediately.
+    *   TCL-level tests
+    *   Revise `expr` parser to use new script parser/evaluator so that interpolated commands can use {*}
+        *   And then see what part of the original parser I can remove from the code.
 *   Implement array variables
 *   Needed changes to expr.rs:
     *   Use Tokenizer to extract slices, rather than building up small strings a character at a
@@ -35,6 +34,8 @@ Things to remember to do soon:
     *   `molt_shell::test_harness` returns `Ok` or `Err`; `Ok` means no errors or test failures.
     *   When `molt_app::main` executes the test harness, it now returns an exit code of 0 on `Ok` and 
         1 on `Err`.
+*   `{*}` (splat) Operator (splat-operator branch)
+    *   Implemented parsing and evaluation of the `{*}` operator.
 
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
