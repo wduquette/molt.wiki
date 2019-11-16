@@ -3,7 +3,6 @@
 Things to remember to do soon:
 
 *   Implement `{*}` operator.
-    *   TCL-level tests
     *   Revise `expr` parser to use new script parser/evaluator so that interpolated commands can use {*}
         *   And then see what part of the original parser I can remove from the code.
 *   Implement array variables
@@ -35,7 +34,8 @@ Things to remember to do soon:
     *   When `molt_app::main` executes the test harness, it now returns an exit code of 0 on `Ok` and 
         1 on `Err`.
 *   `{*}` (splat) Operator (splat-operator branch)
-    *   Implemented parsing and evaluation of the `{*}` operator.
+    *   Implemented parsing and evaluation of the `{*}` operator, with Rust-level tests
+    *   Added TCL-level tests
 
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
