@@ -32,12 +32,14 @@ Things to remember to do soon:
     *   `molt_shell::test_harness` returns `Ok` or `Err`; `Ok` means no errors or test failures.
     *   When `molt_app::main` executes the test harness, it now returns an exit code of 0 on `Ok` and 
         1 on `Err`.
+    *   Bumped version to 0.2.0, since I changed the public API.
 *   `{*}` (splat) Operator (splat-operator branch)
     *   Implemented parsing and evaluation of the `{*}` operator, with Rust-level tests
     *   Added TCL-level tests
     *   Revised `expr`'s parsing of interpolated commands to use the new parser/evaluator 
         instead of the legacy one, so that `{*}` works in interpolated commands in expressions.
         *   And removed the related dead code from interp.rs.
+    *   Merged splat-operator to master.
 
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
