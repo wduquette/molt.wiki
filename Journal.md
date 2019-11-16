@@ -35,6 +35,9 @@ Things to remember to do soon:
 *   `{*}` (splat) Operator (splat-operator branch)
     *   Implemented parsing and evaluation of the `{*}` operator, with Rust-level tests
     *   Added TCL-level tests
+    *   Revised `expr`'s parsing of interpolated commands to use the new parser/evaluator 
+        instead of the legacy one, so that `{*}` works in interpolated commands in expressions.
+        *   And removed the related dead code from interp.rs.
 
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
