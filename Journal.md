@@ -29,6 +29,13 @@ Things to remember to do soon:
 *   Should MoltList be a newtype with helper methods?  Or would that just make the code less
     clear?
 
+### 2019-11-16 (Saturday)
+*   Merged last week's `unset`, `lindex`, and test changes to master.
+*   Issue #56/pull request #57:
+    *   `molt_shell::test_harness` returns `Ok` or `Err`; `Ok` means no errors or test failures.
+    *   When `molt_app::main` executes the test harness, it now returns an exit code of 0 on `Ok` and 
+        1 on `Err`.
+
 ### 2019-11-5 (Tuesday)
 *   Revised `unset`'s signature to match standard TCL's.
     *   The `-nocomplain` option is now allowed, but is a no-op; it is still the case that
