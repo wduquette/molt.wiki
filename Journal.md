@@ -4,8 +4,6 @@ Things to remember to do soon:
 
 *   Implement array variables
 *   Needed changes to expr.rs:
-    *   Revise the `interp::parse_braced_word`, etc., functions to use `parser::` for parsing.
-        *   And then move what's left to `expr.rs`, which is the only place it's being used.
     *   Use Tokenizer to extract slices, rather than building up small strings a character at a
         time.
     *   Revise to parse to a syntax tree and evaluate that:
@@ -14,7 +12,6 @@ Things to remember to do soon:
         *   expr_eval
         *   Use the new parser/evaluator to handle interpolated variables and commands.
     *   Remove set_no_eval from EvalPtr (since we won't be using it anymore).
-    *   Remove old evaluation-based parser from interp.rs.
 *   Flesh out the interp.rs test suite and rustdocs.
 *   Review how command context works (context commands, command trait objects)
     and see if I can work out how best to provide the features efficiently and simply.
@@ -26,6 +23,9 @@ Things to remember to do soon:
 *   Should MoltList be a newtype with helper methods?  Or would that just make the code less
     clear?
 
+### 2019-11-23 (Saturday)
+*   Moved the remains of the legacy parser to `expr.rs` and revised it to parse using `parser.rs` and then
+    evaluate as needed using `interp.rs`.
 ### 2019-11-16 (Saturday)
 *   Merged last week's `unset`, `lindex`, and test changes to master.
 *   Issue #56/pull request #57:
