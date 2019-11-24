@@ -1,8 +1,8 @@
 Welcome to the molt wiki!
 
-* [Molt Development Journal](Journal)
+For detailed documentation, see the Molt Book.  The wiki is purely for development info.
 
-Other Notes
+Preliminary notes for future work:
 
 * [API Notes](API-Notes)
 * [Tcl List Syntax](List-Syntax)
