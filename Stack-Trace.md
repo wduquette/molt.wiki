@@ -1,8 +1,41 @@
 # Notes on TCL 8.6 Stack Traces
 
 Tcl 8.6 stack traces are similar to but simpler than TCL 7.6 stack traces, as described below.  However, a number of things (such as loop bodies) are no longer included.  In particular, Tcl_AddErrorInfo is still used
-to add the error info to the stack trace.
+to add the error info to the stack trace.  The focus now seems to be on `proc` invocations, and on code that is
+called outside of the normal flow of control, e.g., `namespace unknown` handlers, etc.
 
+|   | Command/Function    | Module        | Line | What                                         |
+| - | ------------------- | ------------- | ---: | -------------------------------------------- |
+| A | "for"               | tclCmdAH.c    | 2684 | ("for" initial command)                      |
+| A | "for"               | tclCmdAH.c    | 2801 | ("for" loop-end command)                     |
+| B | SortCompare         | tclCmdIL.c    | 4303 | (-compare command)                           |
+| D | "dict incr"         | tclDictObj.c  | 2120 | (reading increment)                          |
+| D | "dict filter"       | tclDictObj.c  | 3043 | ("dict filter" filter script key variable)   |
+| D | "dict filter"       | tclDictObj.c  | 3050 | ("dict filter" filter script value variable) |
+| C | "dict update"       | tclDictObj.c  | 3223 | (body of "dict update")                      |
+| C | "dict with"         | tclDictObj.c  | 3372 | (body of "dict with")                        |
+| B | ensembles           | tclEnsemble.c | 2302 | ... ensemble unknown subcommand ...          |
+| B | ensembles           | tclEnsemble.c | 2340 | ... ensemble unknown subcommand ...          |
+| B | ensembles           | tclEnsemble.c | 2346 | (ensemble unknown subcommand handler)        |
+| D | IncrObj             | tclExecute.c  | 1884 | (reading increment)                          |
+| D | IncrObj             | tclExecute.c  | 1932 | (reading increment)                          |
+| D | TEBCresume          | tclExecute.c  | 3816 | (reading value of variable to increment)     |
+| B | TimeLimitCallback   | tclInterp.c   | 4002 | (while waiting for event)                    |
+| D | GetOpenModeEx       | tclIOUtil.c   | 1608 | access mode errors                           |
+| B | Prompt              | tclMain.c     |  911 | (script that generates a prompt)             |
+| B | "package require"   | tclPkg.c      |  445 | ("package unknown" script)                   |
+| D | "proc"              | tclProc.c     |  168 | (creating proc "$name")                      |
+| B | "after"             | tclTimer.c    | 1193 | ("after" script)                             |
+| D | IncrObjVar2         | tclVar.c      | 2095 | (reading value of variable to increment)     |
+
+Notes:
+
+* A: Stack trace in existing code base that should be added.
+* B: Cases that should be handled if the relevant feature is ever added to Molt.
+* C: Execution of a command body.  Why should these be included when loop bodies aren't?
+* D: Cases that add context, but that don't seem necessary.
+
+My plan is to support A now, B whenever it's appropriate, and C (with misgivings).
 
 # Notes on TCL 7.6 Stack Traces
 
