@@ -1,3 +1,9 @@
+# Notes on TCL 8.6 Stack Traces
+
+Tcl 8.6 stack traces are similar to but simpler than TCL 7.6 stack traces, as described below.  However, a number of things (such as loop bodies) are no longer included.  In particular, Tcl_AddErrorInfo is still used
+to add the error info to the stack trace.
+
+
 # Notes on TCL 7.6 Stack Traces
 
 ## Stack Trace construction
